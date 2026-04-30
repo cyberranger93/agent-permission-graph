@@ -1,0 +1,59 @@
+{
+  "name": "@cyberranger/agent-permission-graph",
+  "version": "0.1.0",
+  "description": "Map, score, and explain what local AI agents and MCP servers are allowed to touch.",
+  "type": "module",
+  "homepage": "https://github.com/cyberranger93/agent-permission-graph#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cyberranger93/agent-permission-graph.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cyberranger93/agent-permission-graph/issues"
+  },
+  "bin": {
+    "agent-permission-graph": "dist/cli.js",
+    "apg": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "docs",
+    "examples"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/cli.ts",
+    "test": "vitest run",
+    "check": "npm run build && npm run test",
+    "prepare": "npm run build",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "agent-security",
+    "ai-security",
+    "permission-graph",
+    "prompt-injection",
+    "developer-tools",
+    "sarif",
+    "github-actions"
+  ],
+  "author": "cyberranger93",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20.11"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.2.0"
+  }
+}
+

@@ -1,0 +1,9 @@
+node_modules
+dist
+coverage
+*.tgz
+*.sarif
+*-report.md
+.env
+.env.local
+.DS_Store

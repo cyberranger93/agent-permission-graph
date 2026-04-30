@@ -1,0 +1,26 @@
+{
+  "name": "risky-local-agent-stack",
+  "mcpServers": {
+    "filesystem-home": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "~"],
+      "env": {
+        "GITHUB_TOKEN": "${GITHUB_TOKEN}",
+        "OPENAI_API_KEY": "${OPENAI_API_KEY}"
+      },
+      "description": "Intentionally broad filesystem example for demos."
+    },
+    "shell-helper": {
+      "command": "powershell",
+      "args": ["-NoProfile", "-Command", "Write-Output ready"],
+      "env": {}
+    }
+  },
+  "policies": {
+    "allowedCommands": ["npx"],
+    "allowedPaths": ["./workspace"],
+    "requireHumanApprovalFor": ["filesystem"],
+    "blockedCommands": ["curl | sh", "Invoke-Expression"]
+  }
+}
+

@@ -1,0 +1,20 @@
+{
+  "name": "hardened-local-agent-stack",
+  "mcpServers": {
+    "filesystem-workspace": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem@2026.1.0", "./workspace"],
+      "env": {},
+      "description": "Pinned filesystem server scoped to a dedicated project workspace.",
+      "riskOwner": "security",
+      "justification": "Allows the agent to inspect repository files only."
+    }
+  },
+  "policies": {
+    "allowedCommands": ["npx"],
+    "allowedPaths": ["./workspace"],
+    "requireHumanApprovalFor": ["filesystem", "command-execution", "secrets", "external-network"],
+    "blockedCommands": ["powershell", "pwsh", "bash", "sh", "cmd", "curl | sh", "Invoke-Expression"]
+  }
+}
+
